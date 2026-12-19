@@ -1,377 +1,371 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Myfirstpage</title>
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ec">
+  <meta name="description" content="Ashi Srivastava — Java backend engineer building reliable enterprise SaaS and cloud platforms.">
+  <title>Ashi Srivastava | Java Backend Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper:#f7f5f0; --ink:#20252d; --muted:#68717c; --line:#deded8;
+      --accent:#6b5bd2; --accent2:#b9a9ff; --soft:#ece9fb; --white:#fffefa;
+      --mint:#dcefe8; --shadow:0 18px 50px rgba(37,38,54,.08);
+      --sans:"DM Sans",sans-serif; --display:"Manrope",sans-serif; --mono:"DM Mono",monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:hidden}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    .shell{width:min(1120px,calc(100% - 56px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(247,245,240,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(32,37,45,.09)}
+    .topbar-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font:800 18px var(--display);letter-spacing:-.8px}.brand span{color:var(--accent)}
+    .nav{display:flex;align-items:center;gap:27px}
+    .nav a{font-size:12px;font-weight:700;color:#59616d;transition:color .2s}
+    .nav a:hover{color:var(--accent)}
+    .nav .nav-cta{padding:11px 17px;background:var(--ink);color:white;border-radius:4px}
+    .menu{display:none;border:0;background:transparent;padding:10px;cursor:pointer}
+    .menu i{display:block;width:23px;height:2px;background:var(--ink);margin:5px}
+    .hero{padding:100px 0 92px;display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:center}
+    .eyebrow,.kicker{font:500 10px var(--mono);letter-spacing:1.8px;text-transform:uppercase;color:var(--accent)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font:800 clamp(48px,6.2vw,78px)/1.04 var(--display);letter-spacing:-4.5px;margin:23px 0 24px;max-width:720px}
+    h1 em{font-style:normal;color:var(--accent)}
+    .hero-copy>p{font-size:16px;line-height:1.85;color:#606976;max-width:610px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;gap:12px;padding:14px 19px;border:1px solid var(--ink);font-size:12px;font-weight:700;border-radius:4px;transition:.2s}
+    .btn.primary{background:var(--ink);color:white}.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .btn.secondary{border-color:#c9c8c1}
+    .hero-art{min-height:390px;position:relative;display:grid;place-items:center}
+    .art-back{position:absolute;width:300px;height:330px;background:var(--soft);border-radius:48% 52% 42% 58%/46% 42% 58% 54%;transform:rotate(-12deg)}
+    .art-card{position:relative;width:min(310px,100%);background:var(--white);border:1px solid #e5e1d8;padding:26px;box-shadow:var(--shadow);transform:rotate(4deg)}
+    .art-card .small{font:10px var(--mono);color:var(--muted);letter-spacing:1px}
+    .art-card h2{font:800 28px/1.18 var(--display);letter-spacing:-1.3px;margin:24px 0 18px}
+    .art-card h2 span{color:var(--accent)}
+    .art-rule{height:1px;background:var(--line);margin:20px 0}
+    .art-tags{display:flex;gap:7px;flex-wrap:wrap}
+    .art-tags span{background:#f0eee8;padding:6px 9px;font:10px var(--mono);color:#5d6470}
+    .float-note{position:absolute;right:-4px;bottom:35px;background:var(--mint);padding:12px 15px;font:10px var(--mono);transform:rotate(-4deg);box-shadow:0 8px 25px #0000000c}
+    .intro-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .intro-strip span{font:10px var(--mono);letter-spacing:1px;color:#737b85}
+    section.content{padding:88px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+    .section-head h2{font:800 clamp(34px,4vw,48px)/1.1 var(--display);letter-spacing:-2px;margin:12px 0 0}
+    .section-head p{max-width:360px;color:var(--muted);font-size:13px;margin:0}
+    .about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:70px}
+    .about-stamp{background:var(--soft);padding:28px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+    .about-stamp strong{font:800 42px var(--display);color:var(--accent);letter-spacing:-2px}
+    .about-stamp span{font:10px var(--mono);color:#69617f;letter-spacing:1px}
+    .about-copy p{font-size:15px;color:#59626d;line-height:1.9}
+    .company-line{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+    .company-line span{border:1px solid #d8d5cc;padding:9px 13px;font:700 10px var(--mono);letter-spacing:.7px;background:#fbfaf6}
+    .experience{background:#eeece5}
+    .timeline{display:grid;gap:14px}
+    .job{display:grid;grid-template-columns:170px 1fr;gap:28px;background:var(--white);padding:25px 28px;border:1px solid #e3e0d8}
+    .job-date{font:10px var(--mono);color:var(--accent);letter-spacing:.5px;padding-top:5px}
+    .job-top{display:flex;justify-content:space-between;gap:20px;align-items:start}
+    .job h3{font:800 20px var(--display);letter-spacing:-.5px;margin:0 0 3px}
+    .job-role{font-size:12px;color:var(--muted)}
+    .job-location{font:10px var(--mono);color:#818994;white-space:nowrap}
+    .job ul{padding-left:18px;margin:17px 0 0;color:#59626d;font-size:13px;line-height:1.8}
+    .job li{padding-left:4px;margin:4px 0}.job li::marker{color:var(--accent)}
+    .tech{margin-top:15px;font:10px var(--mono);color:#777e88;line-height:1.8}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .skill{padding:24px;background:var(--white);border:1px solid #e3e0d8;min-height:160px}
+    .skill .num{font:10px var(--mono);color:var(--accent)}
+    .skill h3{font:700 16px var(--display);margin:15px 0 10px}
+    .skill p{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+    .education-awards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .edu-card,.award-card{background:var(--white);border:1px solid #e3e0d8;padding:27px}
+    .edu-card h3{font:700 18px var(--display);margin:13px 0 5px}
+    .edu-card p,.award-card p{font-size:13px;color:var(--muted);margin:0}
+    .edu-meta{display:flex;justify-content:space-between;margin-top:24px;font:11px var(--mono);color:#777e88}
+    .award-card ul{padding-left:18px;margin:18px 0 0;color:#59626d;font-size:13px;line-height:2}
+    .contact{background:var(--ink);color:white;padding:68px 0}
+    .contact-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .contact h2{font:800 clamp(32px,4vw,48px)/1.1 var(--display);letter-spacing:-2px;margin:13px 0}
+    .contact p{color:#b9c0c8;font-size:13px;margin:0}
+    .contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .contact .btn{border-color:#69717c;color:white}.contact .btn.primary{background:var(--accent);border-color:var(--accent)}
+    footer{padding:24px 0;color:#818994;font:10px var(--mono);display:flex;justify-content:space-between;gap:20px}
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:25px;padding:75px 0 60px}.hero-art{min-height:330px}.about-grid{grid-template-columns:1fr;gap:22px}.skills-grid{grid-template-columns:repeat(2,1fr)}.job{grid-template-columns:130px 1fr}.contact-inner{align-items:start;flex-direction:column}}
+    @media(max-width:620px){
+      .shell{width:calc(100% - 40px)}
+      .topbar-inner{height:66px}
+      .menu{display:block}
+      .nav{display:none;position:absolute;top:65px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:18px 22px 22px;flex-direction:column;align-items:stretch;gap:16px}
+      .nav.open{display:flex}
+      .nav .nav-cta{text-align:center}
+      .hero{padding-top:64px}
+      h1{font-size:clamp(43px,12vw,58px);letter-spacing:-2.8px}
+      .hero-copy>p{font-size:14px}
+      .hero-art{min-height:300px}
+      .art-back{width:245px;height:270px}
+      .art-card{width:min(285px,92%)}
+      .float-note{right:-2px;bottom:14px}
+      section.content{padding:65px 0}
+      .section-head{display:block;margin-bottom:27px}
+      .section-head p{margin-top:13px}
+      .job{grid-template-columns:1fr;gap:9px;padding:20px}
+      .job-top{display:block}.job-location{display:block;margin-top:8px}
+      .skills-grid{grid-template-columns:1fr}
+      .education-awards{grid-template-columns:1fr}
+      .contact-actions{width:100%}.contact-actions .btn{width:100%;justify-content:center}
+      footer{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transition:none;transform:none}}
 
-<link rel="stylesheet" type="text/css" href="learn1.css">
-<meta charset="utf-8">">
+    /* Soft contemporary: sage, ivory and muted peach */
+    :root {
+      --paper:#f5f4ec; --ink:#26352f; --muted:#68776e; --line:#dce2d7;
+      --accent:#6f8f78; --accent2:#c9d9c8; --soft:#e5eee2; --white:#fffefa;
+      --mint:#f4e1d4; --shadow:0 18px 48px rgba(45,67,52,.09);
+      --sans:"DM Sans",sans-serif; --display:"Manrope",sans-serif; --mono:"DM Mono",monospace;
+    }
+    body { background:var(--paper); color:var(--ink); }
+    .topbar { background:rgba(245,244,236,.92); border-bottom:1px solid #dce2d7; }
+    .brand span,.nav a:hover,.eyebrow,.kicker,.job-date,.skill .num { color:var(--accent); }
+    .nav .nav-cta { background:var(--accent); color:#fff; border-radius:999px; padding:11px 19px; }
+    .hero { padding-top:108px; padding-bottom:100px; gap:56px; }
+    h1 { font-weight:700; letter-spacing:-4px; }
+    h1 em { color:var(--accent); }
+    .btn { border-radius:999px; padding:14px 21px; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); }
+    .btn.secondary { border-color:#bfcbbd; }
+    .btn:hover { box-shadow:0 12px 28px rgba(63,91,68,.13); }
+    .art-back { background:#dfead9; border-radius:44% 56% 61% 39%/43% 40% 60% 57%; transform:rotate(-9deg); }
+    .art-card { border:1px solid #e1e6dc; border-radius:24px; transform:rotate(2deg); padding:30px; }
+    .art-card h2 span { color:var(--accent); }
+    .art-tags span { background:#edf2e9; border-radius:999px; color:#526b59; }
+    .float-note { background:#f1dfd2; color:#765b4b; border-radius:14px; }
+    .intro-strip { border-color:#dce2d7; }
+    .intro-strip span { color:#78877c; }
+    .about-stamp { background:#e4ede0; border-radius:24px; }
+    .about-stamp strong { color:var(--accent); }
+    .about-stamp span { color:#607b65; }
+    .company-line span { border-color:#d5dfd2; border-radius:999px; background:#fbfcf7; }
+    .experience { background:#eaece3; }
+    .job { border:1px solid #e1e6dc; border-radius:20px; box-shadow:0 7px 24px rgba(45,67,52,.035); }
+    .job li::marker { color:var(--accent); }
+    .skill,.edu-card,.award-card { border:1px solid #e1e6dc; border-radius:20px; box-shadow:0 7px 24px rgba(45,67,52,.035); }
+    .skill { background:#fffefa; }
+    .contact { background:#dfe9dc; color:var(--ink); border-radius:34px 34px 0 0; }
+    .contact .kicker { color:#66836d; }
+    .contact h2 { color:#26352f; }
+    .contact p { color:#637269; }
+    .contact .btn { border-color:#a9bba9; color:#30463a; }
+    .contact .btn.primary { background:var(--accent); border-color:var(--accent); color:white; }
+    footer { color:#78877c; }
+    @media(max-width:620px) {
+      .nav { background:var(--paper); }
+      .hero { padding-top:68px; }
+      .art-card { border-radius:20px; }
+      .contact { border-radius:26px 26px 0 0; }
+    }
+
+
+    .about-stamp {
+      min-height: 150px;
+      padding: 22px 24px;
+      gap: 9px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .about-stamp strong {
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -1.8px;
+      white-space: nowrap;
+    }
+    .about-stamp strong small {
+      font: 700 15px var(--display);
+      letter-spacing: 0;
+    }
+    .about-stamp span {
+      font-size: 9px;
+      line-height: 1.6;
+      max-width: 210px;
+    }
+    .about-stamp i {
+      color: #718975;
+      font: 9px var(--mono);
+      font-style: normal;
+      letter-spacing: .6px;
+      margin-top: 3px;
+    }
+    @media(max-width:800px) {
+      .about-stamp { min-height: 125px; }
+    }
+
+  </style>
 </head>
-<body id="my1" data-spy="scroll" data-target=".navbar" data-offset="50" >
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#home">ashi<span>.</span></a>
+      <button class="menu" type="button" aria-label="Toggle navigation" aria-controls="main-nav" aria-expanded="false"><i></i><i></i></button>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact" class="nav-cta">Let's connect ↗</a>
+      </nav>
+    </div>
+  </header>
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-      <a class="navbar-brand" href="#top">Ashi Srivastava</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link" href="#about">About Me <span class="sr-only">(current)</span></a>
-            </li>
-          <li class="nav-item">
-              <a class="nav-link" href="#experience">My Experience</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#skills">My Skills</a>
-            </li>
-           <li class="nav-item">
-              <a class="nav-link" href="#projects">My Projects</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#achievements">Achievements</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#certifications">Certifications</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Contact Me</a>
-            </li>
-        </ul>
-      </div>
-  </nav>
-<br>
-<br>
-<br>
-<br>
-<br>
-<div class="container" id="top">
-    <div class="row margin">
-      <div class="col-md-6">
-        <div class="animated bounce" id="calmboy">
-          <center>
-            <img class="trans" src="girl.jpg" style="padding-top: 00px; height: 350px; width: 85%;" >
-          </center>
+  <main id="home">
+    <div class="shell">
+      <section class="hero">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">JAVA BACKEND ENGINEER · 6+ YEARS</div>
+          <h1>Building reliable<br><em>systems that scale.</em></h1>
+          <p>I'm Ashi Srivastava, a Backend Engineer with 6+ years of experience across SaaS and AdTech. I specialize in distributed systems, event-driven architectures and high-throughput backend services, building resilient APIs and cloud-native workflows.</p>
+          <div class="actions">
+            <a class="btn primary" href="#experience">Explore experience <span>↘</span></a>
+            <a class="btn secondary" href="https://drive.google.com/file/d/1MfVcCJbsY2wBKF3Cu8nxCRu0GP0L43E6/view?usp=sharing" target="_blank" rel="noopener noreferrer">View resume ↗</a>
+          </div>
+        </div>
+        <div class="hero-art reveal" aria-label="Abstract engineering-themed visual">
+          <div class="art-back"></div>
+          <div class="art-card">
+            <div class="small">ENGINEERING FOCUS / 2026</div>
+            <h2>Thoughtful code.<br><span>Resilient systems.</span></h2>
+            <div class="art-rule"></div>
+            <div class="art-tags"><span>JAVA</span><span>SPRING BOOT</span><span>KAFKA</span><span>KUBERNETES</span></div>
+          </div>
+          <div class="float-note">BUILD · IMPROVE · REPEAT</div>
+        </div>
+      </section>
+      <div class="intro-strip"><span>BACKEND ENGINEERING</span><span>ENTERPRISE SAAS</span><span>CLOUD PLATFORMS</span><span>RELIABILITY & PERFORMANCE</span></div>
+    </div>
+
+    <section class="content shell" id="about">
+      <div class="section-head"><div><div class="kicker">01 / ABOUT</div><h2>Engineer by craft.<br>Curious by default.</h2></div><p>A little about the work I enjoy and the problems I like solving.</p></div>
+      <div class="about-grid reveal">
+        <div class="about-stamp"><strong>6+ <small>YEARS</small></strong><span>BUILDING BACKEND &amp; FRONTEND SYSTEMS</span><i>JAVA · CLOUD · WEB</i></div>
+        <div class="about-copy">
+          <p>I’m a Backend Engineer with 6+ years of experience specializing in distributed systems, event-driven architectures and high-throughput backend services across SaaS and AdTech.</p>
+          <p>Alongside backend engineering, I also work with frontend technologies including HTML, CSS, JavaScript, Angular and React, which helps me contribute across the application stack.</p><p>I build resilient APIs, routing and workflow engines, cloud-native services and platform integrations using Java, Kafka, Kubernetes and GCP/AWS.</p>
+          <div class="company-line"><span>SALESFORCE</span><span>GROUPON</span><span>SAMSUNG</span><span>IHS MARKIT</span></div>
         </div>
       </div>
-      <div class="col-md-6">
-        <div class="box-margin">
-          <br>
-          <h1 align="center"  ><span id="typed"></span></h1>
-          <br>
-          <br>  
-          <br>
+    </section>
 
-        </div>
+    <section class="content experience" id="experience">
+      <div class="shell">
+        <div class="section-head"><div><div class="kicker">02 / EXPERIENCE</div><h2>Where I've<br>made an impact.</h2></div><p>Backend engineering across SaaS, advertising technology and enterprise platforms.</p></div>
+        <div class="timeline">
+          <article class="job reveal">
+            <div class="job-date">DEC 2024 — PRESENT</div>
+            <div><div class="job-top"><div><h3>Salesforce</h3><div class="job-role">Senior Member of Technical Staff</div></div><span class="job-location">Bengaluru, India</span></div>
+              <ul>
+                <li>Developed Omni-Channel routing capabilities across human agents, AI agents and external voice bots, including Voice ASA routing and event-driven workflows.</li>
+                <li>Designed a configurable AI-agent fallback engine with queue-based, no-fallback and channel-managed strategies, backward-compatible Protobuf schema evolution, timeout handling and a Kafka event sink for 99%+ outcome tracking.</li>
+                <li>Streamlined AI-agent routing by creating work items directly in the Opened state; delivered changes across Core Route Work API and Routing Connect event handling, including event ordering, timeout fallback and integration-test automation.</li>
+                <li>Enhanced Ambient Routing and Sales Inbox presence configuration, including validation, API support and Routing Connect integration; used Metadata API, Tooling API and Change Sets for configuration migration.</li>
+                <li>Improved production reliability through customer-issue resolution, JDK 17 and RHEL 9 upgrades, monitoring, metrics, expanded test coverage, release regression testing and production on-call; partnered across teams and mentored junior engineers.</li>
+              </ul>
+              <div class="tech">JAVA · PROTOBUF · KAFKA · REST APIs · METADATA API · TOOLING API · JDK 17 · RHEL 9 · KUBERNETES · GCP</div>
+            </div>
+          </article>
+          <article class="job reveal">
+            <div class="job-date">DEC 2023 — DEC 2024</div>
+            <div><div class="job-top"><div><h3>Groupon</h3><div class="job-role">SDE 2</div></div><span class="job-location">Bengaluru, India</span></div>
+              <ul>
+                <li>Led AWS-to-GCP migration for five backend services, resolving runtime and deployment compatibility plus networking and infrastructure integration; reduced infrastructure costs by 30% while maintaining production stability.</li>
+                <li>Standardized Merchant Service job execution with reusable workflow templates, reducing duplicated workflow implementation.</li>
+                <li>Implemented role-based access control (RBAC) across multiple application modules.</li>
+              </ul>
+              <div class="tech">JAVA · SPRING BOOT · POSTGRESQL · REDIS · KUBERNETES · GCP · JENKINS · SONARQUBE</div>
+            </div>
+          </article>
+          <article class="job reveal">
+            <div class="job-date">NOV 2021 — DEC 2023</div>
+            <div><div class="job-top"><div><h3>Samsung</h3><div class="job-role">Senior Software Engineer</div></div><span class="job-location">Bengaluru, India</span></div>
+              <ul>
+                <li>Built backend and portal capabilities for Samsung’s Supply-Side Platform (SSP), supporting AdTech ad-inventory monetization across Smart TVs and mobile devices.</li>
+                <li>Drove Programmatic Guaranteed (PG) deal creation end-to-end, enabling advertisers and publishers to commit to pricing, inventory and impressions.</li>
+                <li>Engineered deal lifecycle management and cross-system synchronization to keep deal state consistent between the SSP and external programmatic advertising platforms.</li>
+              </ul>
+              <div class="tech">JAVA · SPRING BOOT · VERT.X · ANGULAR · SQL · JENKINS · SONARQUBE</div>
+            </div>
+          </article>
+          <article class="job reveal">
+            <div class="job-date">AUG 2020 — OCT 2021</div>
+            <div><div class="job-top"><div><h3>IHS Markit</h3><div class="job-role">Associate Software Engineer</div></div><span class="job-location">Gurugram, India</span></div>
+              <ul><li>Developed monitoring dashboards, configurable alerting and feed-validation capabilities for KY3P platform services, contributing to a reported 50% reduction in critical incidents.</li></ul>
+              <div class="tech">JAVA · SPRING MVC · SPRING SECURITY · ANGULARJS · ANGULAR 7 · ORACLE 11G · JENKINS · DATADOG</div>
+            </div>
+          </article>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="content shell" id="skills">
+      <div class="section-head"><div><div class="kicker">03 / TOOLKIT</div><h2>Technologies I<br>work with.</h2></div><p>A practical toolkit for backend services, distributed workflows and cloud deployments.</p></div>
+      <div class="skills-grid reveal">
+        <article class="skill"><div class="num">01 / LANGUAGES</div><h3>Programming</h3><p>Java, JavaScript, Python, SQL</p></article>
+        <article class="skill"><div class="num">02 / FRONTEND</div><h3>Web Technologies</h3><p>HTML, CSS, JavaScript, Angular, React</p></article>
+        <article class="skill"><div class="num">03 / BACKEND</div><h3>Frameworks & APIs</h3><p>Spring Boot, Spring MVC, Spring Security, Vert.x, REST APIs, Protobuf</p></article>
+        <article class="skill"><div class="num">04 / EVENT-DRIVEN</div><h3>Messaging & Cache</h3><p>Kafka, Redis</p></article>
+        <article class="skill"><div class="num">05 / DATA & CLOUD</div><h3>Databases & Cloud</h3><p>PostgreSQL, MySQL, Oracle 11g, AWS, GCP, Kubernetes</p></article>
+        <article class="skill"><div class="num">06 / OBSERVABILITY</div><h3>Monitoring & Debugging</h3><p>Kibana, Wavefront, Grafana, Datadog</p></article>
+        <article class="skill"><div class="num">07 / DELIVERY</div><h3>Engineering Tools</h3><p>Jenkins, Git, SonarQube</p></article>
+      </div></div>
+    </section>
+
+    <section class="content shell" id="education">
+      <div class="section-head"><div><div class="kicker">04 / EDUCATION & RECOGNITION</div><h2>Foundations<br>and milestones.</h2></div><p>Academic background and recognition along the way.</p></div>
+      <div class="education-awards reveal">
+        <article class="edu-card"><div class="kicker">BACHELOR'S DEGREE</div><h3>B.Tech, Computer Science & Engineering</h3><p>ABES Engineering College, Ghaziabad, India</p><div class="edu-meta"><span>2016 – 2020</span><strong>8.98 / 10 CGPA</strong></div></article>
+        <article class="award-card"><div class="kicker">AWARDS</div><ul><li>Samsung Yearly Excellence Award, 2023.</li><li>GEM (Going the Extra Mile) recognition, IHS Markit Q2 Awards.</li></ul></article>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact" id="contact">
+    <div class="shell contact-inner">
+      <div><div class="kicker" style="color:#b9a9ff">LET'S CONNECT</div><h2>Have a good problem<br>to solve?</h2><p>Open to conversations about backend engineering and building dependable products.</p></div>
+      <div class="contact-actions">
+        <a class="btn primary" href="mailto:sriashi0397@gmail.com">Email Ashi ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/ashi-sri" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
     </div>
-  </div>
-<div id="typed-strings">
-    <p>
-        Hello Folks!!<br><br>Good to see you..<br><br>I am Ashi Srivastava..
-    </p>
-</div>
+  </section>
+  <footer class="shell"><span>© 2026 Ashi Srivastava</span><span>Designed with care · Built for the web</span></footer>
 
-
-<script src="typed.js"></script>
-<script src="js1.js">
-</script>
-            <br><br><br><br>
-             <br>
-             <br><br>
-             <br>
-            <br><br>
-
-             <div id="about" class="container">
-        <div class="row">  
-            <div class="trans">
-                <img style="padding-top: 20px; padding-left: 15px; border-radius: 60%" align="center" src="ashi.jpg" height="350px" width="350px">
-            </div> 
-            <div class="col-md-1"></div>
-            <div class="col-md-7">
-                <div class="box-margin">
-                  <center>
-                                      <h1 >About Me</h1>
-                    <br/>
-
-                    <p  class="text-justify">I have a year of professional experience as Full Stack Developer. Strong professional communication with a Bachelor of Technology - BTech in Computer Science and Engineering from ABES Engineering College Ghaziabad . I am deeply interested in Algorithms and Data Structures.I am looking for an opportunity to work in a  fun and challenging working  environment in an organization  that  can reflect my skills and where I can  deliver my best and upgrade my skills  in engineering as well as fulfill the  demands of the organization.I had volunteer in NGO(Light De  Literacy(LDL)) to teach slum area  students.I am a part of my college's Computer Society, which has always been an awesome learning experience.Passion of mine include playing badminton,listening music, watching webseries and dancing. 
-                    </p>
-                  </center>
-                    <br>
-                    <br>
-                    <br>
-                </div>
-            </div>  
-        </div> 
-    </div>
-  
-    <br>
-            <br><br>
-            <br><br>
-                 <br>
-                 <br><br><br>
-          <br><br><br><br><br>
-               <div id="experience" class="container">
-        <div class="row">  
-            <div class="col-md-4 pad2">
-              <br>
-
-                <img class="trans" style="padding-top: 20px;" align="center" src="experience.jpg" height="330px" width="330px">
-            </div> 
-
-            <div class="col-md-1"></div>
-            <div class="col-md-7">
-                <div class="box-margin">
-                  <center> 
-                    <h1 >Experiences</h1>
-                      <ul class="text-justify1" > 
-                        <li>
-                   IHS Markit -  Associate Software Engineer(Aug 2020-Present)
-                  </li> 
-                        <li>
-                       Geeks For Geeks - Technical Content Writer(Jun 2020 – Aug 2020)
-                        </li>
-                  <li>
-                    CutShort - Problem Setter in Python and JAVA(Jun 2020 – Aug 2020)
-                  </li>
-                  <li>
-                   Trainee at NEC Technologies(May 2019-Aug 2019)
-                  </li>
-               </ul>
-                </center>    
-                    <br>
-                    <br>
-                </div>
-            </div>  
-        </div>
-      </div>
-       <br><br><br><br><br><br><br><br><br><br>
-              <div id="skills" class="container">
-        <div class="row">
-            <div class="col-md-7">
-                <div class="box-margin">
-                  <center>
-                    <h1>SKILLS/TOOLS AND TECHNOLOGIES</h1>
-                    <ul class="text-justify1" > 
-                        <li>
-                   SPRING
-                  </li> 
-                        <li>
-                      JAVA
-                        </li>
-                  <li>
-                   HTML/CSS/JAVASCRIPT
-                  </li>
-                  <li>
-                   PYTHON
-                  </li>
-                        <li>
-                  ANGULAR
-                  </li>
-                  <li>
-                 DATA STRUCTURE AND ALGORITHMS
-                  </li>
-                        <li>
-                   JENKINS
-                  </li>
-                        <li>
-                   GIT/GITLAB
-                  </li>
-                        <li>
-                   SONARQUBE
-                  </li>
-                        <li>
-                   DIFFBLUE
-                      </li>
-               </ul>
-                </div>
-            </div> 
-            <div class="col-md-1"></div>  
-            <div class="col-md-4 meditate pad3">
-              <br>
-              <br>
-                <img style="background color:rgb(0,0,0); padding-right: 20px;" class="trans" align="center" src="skills.jpg" height="250px" width="350px">
-            </div>  
-        </div> 
-    </div>
-    <br>
-            <br><br>
-            <br><br>
-                 <br>
-                 <br><br><br>
-          <br><br><br><br><br>
-                <div id="projects" class="container">
-        <div class="row">  
-            <div class="col-md-4 pad2">
-              <br>
-
-                <img class="trans" style="padding-top: 20px;" align="center" src="project.jpg" height="330px" width="330px">
-            </div> 
-
-            <div class="col-md-1"></div>
-            <div class="col-md-7">
-                <div class="box-margin">
-                  <center> 
-                    <h1 >PROJECTS</h1>
-                      <dl style="padding-top: 30px;
-    /* padding-left: 30px; */
-    /* padding-right: 15px; */
-    text-align: left;
-    vertical-align: center;
-    font-size: 16px;
-    font-style: bold;" > 
-                    
-    <dt> Monitoring Utility for KY3P
-</dt>
-    <dd>Build a monitoring dashboard for knowing the detailed status for various 
-services and portals used by KY3P, inbuilt configurable alert mechanism 
-and validating different feeds for correctness. Thus, helps improving 
-performance and productivity and help to reduce downtime.
-   Tools &Technology used: Spring , JAVA, Angular 7, HTML, SCSS, Oracle-11g, Git,Jenkins</dd>
-
-    <dt>AAROGYA MEDICINE DONATION</dt>
-    <dd>Developed a webapp where donors can donate their unused medicines and 
-NGO’s can accept these medicines and provide it to the needy people.
- Technology Used: HTML, CSS, Bootstrap, DJANGO, SQLite</dd>
-
-    <dt>Uberisation of Trucks</dt>
-    <dd>This is the logistic website like uber. There are two actors one is the client and other 
-is service provider. Client can login, place the order and can view the previous 
-orders. Service provider can also login. He can bid the order placed by the customer 
-and can also view the previous orders 
-Technology Used: HTML, CSS, Spring boot, JAVA</dd>
-</dl>
-                </center>    
-                    <br>
-                    <br>
-                </div>
-            </div>  
-        </div>
-      </div>
-       <br><br><br><br><br><br><br><br><br><br>
-               <div id="achievements" class="container">
-        <div class="row">  
-            <div class="col-md-4 pad2">
-              <br>
-
-                <img class="trans" style="padding-top: 20px;" align="center" src="prize.png" height="330px" width="330px">
-            </div> 
-
-            <div class="col-md-1"></div>
-            <div class="col-md-7">
-                <div class="box-margin">
-                  <center> 
-                    <h1 >Achievements</h1>
-                      <ul class="text-justify1" > 
-                        <li>
-                    Code Gladiator 2020 Finalist
-                  </li> 
-                        <li>
-                        Global rank of 140 among 1714 participants in Hackerearth's Data Structures and Algorithms Coding Contest held in May 2020
-                        </li>
-                  <li>
-                    Cleared Infosys Certification in June 2019
-                  </li>
-                  <li>
-                    5 star(GOLD LEVEL) in Hackerrank Python and C 
-                  </li>
-                  <li>
-                   Participated in state level G.K quiz in 2012-13 from school 
-                  </li>
-                  <li>
-                    Qualified for online round 1B in CODECHEF's Snackdown 2019 
-                  </li>
-                  <li>
-                    Global rank of 558 among 20000+ participants in Hackerearth's coding event May Circuits 2020
-                  </li>
-                  </ul>
-                </center>    
-                    <br>
-                    <br>
-                </div>
-            </div>  
-        </div>
-      </div>
-        <br>
-            <br><br><br>
-                 <br>
-                 <br><br><br>
-            <br>
-          <br><br><br><br>
-               <div id="certifications" class="container">
-        <div class="row">  
-            <div class="col-md-4 pad2">
-              <br>
-
-                <img class="trans" style="padding-top: 20px;" align="center" src="certifications.jpg" height="330px" width="330px">
-            </div>  
-        <div class="col-md-1"></div>
-            <div class="col-md-7">
-                <div class="box-margin">
-                  <center>
-                    <h1 >Certifications</h1>
-                      <ul class="text-justify1" >
-
-                    <li>
-                    NPTEL Certification in Data structures  And Algorithms using Python
-                  </li>
-                  <li>
-                    Certification of Appreciation for successfully completing Data Structures & Algortithm course during Education Outreach Program held from 27th April to 3rd May 2020.
-                  </li>
-
-                  </ul>
-                    </center>
-                    <br>
-                    <br>
-                </div>
-            </div>  
-        </div> 
-      </div>
-
- <br><br><br><br><br><br>
-                 <br>
-                 <br><br><br>
-<br><br><br>
-     <div id="contact" class="container">
-        <div class="row">
-            <div class="col-md-7">
-                <div class="box-margin">
-                    <h1>Contact Me</h1>
-                    <br>
-                    <p class="text-justify">Either way, if you want to say just hello or have an idea and want to collaborate and build some cool stuff, feel free to ping me up or let's grab a cup of coffee at some cool place. </p>
-                    <br>
-                    <br>
-                </div>
-            </div> 
-            <div class="col-md-1"></div>  
-            <div class="col-md-4 meditate pad3">
-              <br>
-              <br>
-                <img style="padding-right: 43px;" class="trans" align="center" src="cof.png" height="200px" width="350px">
-            </div>  
-        </div>  
-    </div>           <br>
-                 <br>
-                 <br>
-                 <br><br><br>
-                 <footer>
-                 <center>
-                <a href="https://www.linkedin.com/in/ashi-srivastava-1b46b9184"><img src="linkedin.png" width="50px" class="center" style="border-radius: 10px"></a>
-                &nbsp;&nbsp;
-                <a href="https://www.codechef.com/users/ashi0397"><img src="codechef.jpg" width="50px" class="center" style="border-radius: 10px"></a>
-                &nbsp;&nbsp;
-                <a href="https://www.hackerrank.com/sriashi0397"><img src="hackerrank.jpg" height="50px" width="50px" class="center" style="border-radius: 10px"></a>
-                &nbsp;&nbsp;
-                <a href="https://www.instagram.com/ashi_srivastava1"><img src="instagramhd.png" height="50px" width="50px" class="center" style="border-radius: 10px"></a>
-                &nbsp;&nbsp;
-                <a href="https://www.facebook.com/ashi.srivastava.148"><img src="fb.png" width="50px" class="center" style="border-radius: 10px"></a>
-                <a href="https://auth.geeksforgeeks.org/user/sriashi0397/articles"><img src="gfg.jpg" width="50px" class="center" style="border-radius: 10px"></a>
-                 </center>
-                 <br>
-                 </footer>
-
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+  <script>
+    const menuButton = document.querySelector('.menu');
+    const nav = document.querySelector('.nav');
+    menuButton.addEventListener('click', () => {
+      const open = !nav.classList.contains('open');
+      nav.classList.toggle('open', open);
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      }
+    });
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: .12}) : null;
+    document.querySelectorAll('.reveal').forEach(el => {
+      if (observer) observer.observe(el); else el.classList.add('visible');
+    });
+  </script>
 </body>
+</html>
